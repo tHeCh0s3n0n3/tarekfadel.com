@@ -1,7 +1,7 @@
 ---
-import { Font } from "astro:assets";
-import { ClientRouter } from "astro:transitions";
+import { fontData } from "astro:assets";
 import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
+import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
 import { getAssetPath } from "@/utils/withBase";
 import config from "@/config";
 import "@/styles/global.css";
@@ -26,6 +26,11 @@ const {
 
 const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url);
 const rssHref = getAssetPath("rss.xml");
+const preloadFontUrl = getFontPathByWeight(
+  fontData["--font-google-sans-code"] ?? [],
+  400,
+  { style: "normal", format: "woff" }
+);
 ---
 
 <!doctype html>
@@ -42,11 +47,20 @@ const rssHref = getAssetPath("rss.xml");
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Font -->
-    <Font
-      cssVariable="--font-google-sans-code"
-      preload={[{ subset: "latin", weight: 400, style: "normal" }]}
-    />
+    <!-- Self-hosted font (external CSS for strict CSP) -->
+    {
+      preloadFontUrl && (
+        <link
+          rel="preload"
+          href={preloadFontUrl}
+          as="font"
+          type="font/woff"
+          crossorigin
+        />
+      )
+    }
+    <link rel="stylesheet" href={getAssetPath("assets/css/fonts.css")} />
+    <link rel="stylesheet" href={getAssetPath("assets/css/shiki.css")} />
 
     <!-- Primary meta -->
     <title>{title}</title>
@@ -94,25 +108,10 @@ const rssHref = getAssetPath("rss.xml");
     }
 
     <!--
-      Inline FOUC-prevention script: sets data-theme on <html> before
-      the browser paints. Runs synchronously, no defer/async.
+      Synchronous external FOUC-prevention script: sets data-theme on <html>
+      before first paint while staying 100% compliant with strict script-src 'self'.
     -->
-    <script is:inline>
-      (function () {
-        const stored = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)"
-        ).matches;
-        const theme = stored ?? (prefersDark ? "dark" : "light");
-        const root = document.firstElementChild;
-        root?.setAttribute("data-theme", theme);
-        root?.classList.toggle("dark", theme === "dark");
-        // Expose value so theme.ts can skip re-detection.
-        window.__theme = { value: theme };
-      })();
-    </script>
-
-    <ClientRouter />
+    <script is:inline src={getAssetPath("assets/js/theme-init.js")}></script>
 
     <CustomHead {title} {description} />
   </head>

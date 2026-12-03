@@ -30,12 +30,14 @@ const backUrl = config.features.showBackButton
 </main>
 
 <script>
-  document.addEventListener("astro:page-load", () => {
+  function saveBackUrl() {
     const mainContent: HTMLElement | null =
       document.querySelector("#main-content");
     const backUrl = mainContent?.dataset?.backurl;
     if (backUrl) {
       sessionStorage.setItem("backUrl", backUrl);
     }
-  });
+  }
+  saveBackUrl();
+  document.addEventListener("astro:page-load", saveBackUrl);
 </script>

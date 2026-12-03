@@ -9,7 +9,7 @@ tags:
 description: Android app to make parking in Dubai easier.
 ---
 
-<img aria-hidden="true" alt=" " style="border: 0; display: inline;" src="/post-images/quickmparkinglogo.png" /> Quick mParking is an Android app which will allow you to quickly and easily purchase a parking slip for parking in the UAE.
+<img aria-hidden="true" alt=" " class="inline border-0" src="/post-images/quickmparkinglogo.png" /> Quick mParking is an Android app which will allow you to quickly and easily purchase a parking slip for parking in the UAE.
 
 ## Download sources
 

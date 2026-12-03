@@ -15,6 +15,10 @@ import {
   transformerNotationWordHighlight,
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
+import {
+  shikiExternalCssIntegration,
+  transformerExternalStyles,
+} from "./src/utils/transformers/externalShikiStyles";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
 import config from "./astro-paper.config";
 
@@ -39,6 +43,7 @@ export default defineConfig({
   site: config.site.url,
   build: {
     assets: "assets",
+    inlineStylesheets: "never",
   },
   integrations: [
     mdx(),
@@ -46,6 +51,7 @@ export default defineConfig({
       filter: page =>
         config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
     }),
+    shikiExternalCssIntegration(),
   ],
   i18n: {
     locales: ["en"],
@@ -67,12 +73,14 @@ export default defineConfig({
         transformerNotationHighlight(),
         transformerNotationWordHighlight(),
         transformerNotationDiff({ matchAlgorithm: "v3" }),
+        transformerExternalStyles(),
       ],
     },
   },
   vite: {
     plugins: [tailwindcss()],
     build: {
+      assetsInlineLimit: 0,
       rolldownOptions: {
         output: {
           assetFileNames,
@@ -82,6 +90,7 @@ export default defineConfig({
     environments: {
       client: {
         build: {
+          assetsInlineLimit: 0,
           rolldownOptions: {
             output: {
               entryFileNames: "assets/js/[name].[hash].js",
