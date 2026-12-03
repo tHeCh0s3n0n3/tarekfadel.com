@@ -1,0 +1,96 @@
+---
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
+import IconCalendar from "@/assets/icons/IconCalendar.svg";
+import config from "@/config";
+import { resolveTimezone } from "@/utils/resolveTimezone";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+
+type Props = {
+  class?: string;
+  size?: "sm" | "lg";
+  pubDatetime: string | Date;
+  timezone?: string;
+  modDatetime?: string | Date | null;
+  isUpdate?: boolean;
+};
+
+const {
+  pubDatetime,
+  size = "sm",
+  class: className = "",
+  timezone: postTimezone,
+  isUpdate = false,
+} = Astro.props;
+
+const nth = (d: number): string => {
+  if (d > 3 && d < 21) return "th";
+  switch (d % 10) {
+    case 1:
+      return "st";
+    case 2:
+      return "nd";
+    case 3:
+      return "rd";
+    default:
+      return "th";
+  }
+};
+
+const rawDate = new Date(pubDatetime);
+const hasTime =
+  rawDate.getUTCHours() !== 0 ||
+  rawDate.getUTCMinutes() !== 0 ||
+  rawDate.getUTCSeconds() !== 0;
+
+const tz = resolveTimezone(postTimezone ?? config.site.timezone);
+const dt = hasTime ? dayjs(rawDate).tz(tz) : dayjs(rawDate).utc();
+
+const month = dt.format("MMMM");
+const dayNum = dt.date();
+const year = dt.year();
+const timeStr = dt.format("hh:mm A");
+---
+
+<div
+  class:list={["text-muted-foreground flex items-center gap-x-2", className]}
+>
+  <IconCalendar
+    class:list={[
+      "inline-block size-6 min-w-5.5",
+      { "scale-90": size === "sm" },
+    ]}
+    aria-hidden="true"
+  />
+  {
+    isUpdate ? (
+      <span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>
+        Updated on:
+      </span>
+    ) : (
+      <span class="sr-only">Posted on:</span>
+    )
+  }
+  <time
+    class:list={["text-sm italic", { "sm:text-base": size === "lg" }]}
+    datetime={dt.toISOString()}
+  >
+    {month}{" "}
+    {dayNum}<sup aria-hidden="true">{nth(dayNum)}</sup>, {year}
+    {
+      hasTime && (
+        <>
+          <span class="not-italic" aria-hidden="true">
+            {" "}
+            @{" "}
+          </span>
+          <span class="sr-only">&nbsp;at&nbsp;</span>
+          {timeStr}
+        </>
+      )
+    }
+  </time>
+</div>

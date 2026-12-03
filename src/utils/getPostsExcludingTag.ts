@@ -1,7 +1,9 @@
-import { slugifyAll } from "./slugify";
 import type { CollectionEntry } from "astro:content";
+import { slugifyAll } from "./slugify";
 
-const getPostsExcludingTag = (posts: CollectionEntry<"blog">[], tag: string) =>
-  posts.filter(post => !slugifyAll(post.data.tags).includes(tag));
-
-export default getPostsExcludingTag;
+export function getPostsExcludingTag(
+  posts: CollectionEntry<"posts">[],
+  tag: string
+) {
+  return posts.filter(post => !slugifyAll(post.data.tags).includes(tag));
+}

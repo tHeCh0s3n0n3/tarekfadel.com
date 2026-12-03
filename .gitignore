@@ -1,8 +1,13 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # build output
 dist/
 .output/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+.pnp.*
 
 # logs
 npm-debug.log*
@@ -10,22 +15,22 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# ignore .astro directory
-.astro
-
-# caches
-.jampack/
-
-# dependencies
-/node_modules
-.pnp.*
-
-# misc
-.DS_Store
+# environment variables
+.env
 .env.local
 .env.development.local
 .env.test.local
+.env.production
 .env.production.local
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# pagefind
+public/pagefind/
 
 # yarn
 .yarn/*

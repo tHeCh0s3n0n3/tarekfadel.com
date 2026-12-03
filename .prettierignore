@@ -4,10 +4,19 @@
 # Except these files & folders
 !/src
 !/public
+!/public/pagefind
 !/.github
 !tsconfig.json
-!astro.config.mjs
+!astro.config.ts
+!astro-paper.config.ts
 !package.json
 !.prettierrc
-!.eslintrc.js
+!eslint.config.js
 !README.md
+!.vscode
+
+# Ignore generated pagefind assets
+public/pagefind/**
+
+# Ignore MDX files
+*.mdx
