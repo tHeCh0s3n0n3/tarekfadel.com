@@ -1,0 +1,3 @@
+@reference "./global.css";
+@import "./typography.css";
+@import "rehype-callouts/theme/obsidian";

@@ -1,6 +1,8 @@
 ---
 import Layout from "./Layout.astro";
+import { getAssetPath } from "@/utils/withBase";
 import config from "@/config";
+import "@/styles/post.css";
 
 type Props = {
   title?: string;
@@ -42,6 +44,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(
 
 <Layout {title} {description} {ogImage} {canonicalURL}>
   <Fragment slot="head">
+    <link rel="stylesheet" href={getAssetPath("assets/css/shiki.css")} />
     <!-- Override og:type for article pages -->
     <meta property="og:type" content="article" />
 
