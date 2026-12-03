@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import logoSvg from "@/assets/images/logo.svg";
 import IconHome from "@/assets/icons/IconHome.svg";
 import IconPencil from "@/assets/icons/IconPencil.svg";
 import IconTags from "@/assets/icons/IconTags.svg";
@@ -12,7 +14,7 @@ import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconX from "@/assets/icons/IconX.svg";
 import LinkButton from "./LinkButton.astro";
-import { getAssetPath, stripBase, stripLocale } from "@/utils/withBase";
+import { stripBase, stripLocale } from "@/utils/withBase";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -57,12 +59,13 @@ const isActive = (path: string) => {
       href={getRelativeLocaleUrl(locale, "")}
       class="text-accent absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
     >
-      <img
-        src={getAssetPath("assets/logo.svg")}
+      <Image
+        src={logoSvg}
         alt={site.title}
         title={site.title}
         width={216}
         height={46}
+        loading="eager"
         class="h-[46px] w-[216px]"
       />
     </a>

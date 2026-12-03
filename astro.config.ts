@@ -18,8 +18,28 @@ import { transformerFileName } from "./src/utils/transformers/fileName";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
 import config from "./astro-paper.config";
 
+function assetFileNames(assetInfo: { names?: string[] }) {
+  const rawName = assetInfo.names?.[0] ?? "";
+  const ext = rawName.split(".").pop()?.toLowerCase() ?? "";
+  const baseName = rawName.includes("@_@") ? rawName.split("@_@")[0] : "[name]";
+
+  if (ext === "css") return `assets/css/${baseName}.[hash][extname]`;
+  if (
+    ["png", "jpg", "jpeg", "webp", "avif", "gif", "svg", "ico"].includes(ext)
+  ) {
+    return `assets/images/${baseName}.[hash][extname]`;
+  }
+  if (["woff", "woff2", "ttf", "otf", "eot"].includes(ext)) {
+    return `assets/fonts/${baseName}.[hash][extname]`;
+  }
+  return `assets/${baseName}.[hash][extname]`;
+}
+
 export default defineConfig({
   site: config.site.url,
+  build: {
+    assets: "assets",
+  },
   integrations: [
     mdx(),
     sitemap({
@@ -52,6 +72,26 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      rolldownOptions: {
+        output: {
+          assetFileNames,
+        },
+      },
+    },
+    environments: {
+      client: {
+        build: {
+          rolldownOptions: {
+            output: {
+              entryFileNames: "assets/js/[name].[hash].js",
+              chunkFileNames: "assets/js/[name].[hash].js",
+              assetFileNames,
+            },
+          },
+        },
+      },
+    },
   },
   fonts: [
     {
